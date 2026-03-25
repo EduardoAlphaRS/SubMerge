@@ -1,0 +1,11 @@
+Cómo ejecutarlo en Debian
+Sigue estos pasos en tu terminal:
+
+Instalar Java (si no lo tienes):
+sudo apt update && sudo apt install default-jdk
+
+Compilar el programa:
+javac SubMerge.java
+
+Ejecutar la fusión:
+java SubMerge cats.srt cats.es.srt cats_dual.srt

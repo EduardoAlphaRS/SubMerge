@@ -1,0 +1,15 @@
+#!/bin/bash
+# Compila si no existe el .class
+if [ ! -f SubMerge.class ]; then
+    javac SubMerge.java
+fi
+
+# Ejecuta pasando los argumentos
+java SubMerge "$1" "$2" "$3"
+
+
+Dale permisos de ejecución: chmod +x unir.sh
+
+Y úsalo así: ./unir.sh cats.srt cats.es.srt resultado.srt
+
+

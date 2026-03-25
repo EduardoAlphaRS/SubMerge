@@ -1,0 +1,53 @@
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+
+public class SubMerge {
+    public static void main(String[] args) {
+        if (args.length < 3) {
+            System.out.println("Uso: java SubMerge <file1.srt> <file2.srt> <output.srt>");
+            return;
+        }
+
+        String file1 = args[0];
+        String file2 = args[1];
+        String outFile = args[2];
+
+        try {
+            // Leer archivos completos separando por bloques (doble salto de línea)
+            String content1 = Files.readString(Path.of(file1), StandardCharsets.UTF_8);
+            String content2 = Files.readString(Path.of(file2), StandardCharsets.UTF_8);
+
+            String[] blocks1 = content1.split("\\r?\\n\\r?\\n");
+            String[] blocks2 = content2.split("\\r?\\n\\r?\\n");
+
+            int minBlocks = Math.min(blocks1.length, blocks2.length);
+            StringBuilder output = new StringBuilder();
+
+            for (int i = 0; i < minBlocks; i++) {
+                String[] lines1 = blocks1[i].split("\\r?\\n");
+                String[] lines2 = blocks2[i].split("\\r?\\n");
+
+                if (lines1.length >= 3 && lines2.length >= 3) {
+                    // 1. Índice
+                    output.append(lines1[0]).append("\n");
+                    // 2. Tiempo (usamos el del primer archivo)
+                    output.append(lines1[1]).append("\n");
+                    
+                    // 3. Unir textos (Idioma 1 arriba, Idioma 2 abajo en amarillo)
+                    for (int j = 2; j < lines1.length; j++) output.append(lines1[j]).append(" ");
+                    output.append("\n<font color=\"#ffff00\">");
+                    for (int j = 2; j < lines2.length; j++) output.append(lines2[j]).append(" ");
+                    output.append("</font>\n\n");
+                }
+            }
+
+            Files.writeString(Path.of(outFile), output.toString(), StandardCharsets.UTF_8);
+            System.out.println("¡Éxito! Archivo creado: " + outFile);
+
+        } catch (IOException e) {
+            System.err.println("Error al procesar archivos: " + e.getMessage());
+        }
+    }
+}
